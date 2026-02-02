@@ -1,0 +1,157 @@
+#i<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        :root {
+            --pink: #ffafbd;
+            --dark-pink: #ff1493;
+            --soft-red: #ff4b2b;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            color: white;
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            position: relative;
+            width: 300px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn {
+            background-color: var(--dark-pink);
+            color: white;
+        }
+
+        #noBtn {
+            background-color: white;
+            color: var(--dark-pink);
+            position: absolute;
+            left: 160px;
+            white-space: nowrap;
+        }
+
+        /* Balloon styling */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 50px;
+            height: 70px;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: float Up 4s ease-in forwards;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-110vh);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="question">Will you be my Valentine? ❤️</h1>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="celebrate()">Yes!</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const question = document.getElementById('question');
+
+        // The "Runaway" logic for the No button
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', moveButton);
+
+        function moveButton() {
+            // Calculate random positions within the viewport
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            question.innerHTML = "Yay! See you on the 14th! 🎈❤️";
+            noBtn.style.display = 'none';
+            
+            // Create balloons
+            for(let i = 0; i < 30; i++) {
+                createBalloon();
+            }
+        }
+
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            
+            // Randomize balloon colors and positions
+            const colors = ['#ff4b2b', '#ff1493', '#ff69b4', '#ffffff'];
+            balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            
+            document.body.appendChild(balloon);
+            
+            // Remove balloon after animation
+            setTimeout(() => balloon.remove(), 5000);
+        }
+    </script>
+</body>
+</html>nclude <stdio.h>
+
+int main() {
+     int num1,num2, sum;
+
+     //get the two number from the user print f ("enter the first number :")
+     scanf("%d,$num1");
+     printf("enter the seconf number:");
+
+
+     //calculate the sum
+      sum = num1 + num2;
+    
+      //print the result
+      printf("the sum of %d and %d is : %d/n", num1 , num2,  sum);
+
+
+      return 0;
+}
